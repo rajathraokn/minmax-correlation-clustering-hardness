@@ -1,0 +1,46 @@
+theorem Astra.Frontier.gap_hard (A : @Set @Astra.Matrix)
+  (yes :
+    (forall (G : @Astra.Matrix),
+    @Astra.Complete G → @Eq @Nat (@Astra.opt G) (@OfNat.ofNat @Nat 2 (@instOfNatNat 2)) →
+    @Membership.mem @Astra.Matrix (@Set @Astra.Matrix) (@Set.instMembership @Astra.Matrix) A G))
+  (no :
+    (forall (G : @Astra.Matrix),
+    @Astra.Complete G → @Eq @Nat (@Astra.opt G) (@OfNat.ofNat @Nat 3 (@instOfNatNat 3)) → @Not
+      (@Membership.mem @Astra.Matrix (@Set @Astra.Matrix) (@Set.instMembership @Astra.Matrix) A
+        G))) :
+  @Cslib.Complexity.NPHard (@List (@List @Bool)) @Astra.Frontier.encMatrix A :=
+  _
+
+theorem Astra.Frontier.complete_minmax_npHard :
+  @Cslib.Complexity.NPHard (@List (@List @Bool)) @Astra.Frontier.encMatrix
+    (@Set.ofPred (@List (@List @Bool))
+      (fun (G : @Astra.Matrix) =>
+      @And (@Astra.Complete G)
+        (@LE.le @Nat @instLENat (@Astra.opt G) (@OfNat.ofNat @Nat 2 (@instOfNatNat 2))))) :=
+  _
+
+theorem Astra.Frontier.approx_implies_P_eq_NP (a d : @Nat)
+  (ratio :
+    @LT.lt @Nat @instLTNat
+      (@HMul.hMul @Nat @Nat @Nat (@instHMul @Nat @instMulNat)
+        (@OfNat.ofNat @Nat 2 (@instOfNatNat 2)) a)
+      (@HMul.hMul @Nat @Nat @Nat (@instHMul @Nat @instMulNat)
+        (@OfNat.ofNat @Nat 3 (@instOfNatNat 3)) d)) (value : @Astra.Matrix → @Nat)
+  (poly :
+    @Turing.MultiTapeTM.ComputableInPolyTime @Astra.Matrix @Nat value @Astra.Frontier.encMatrix
+      @Cslib.Encoding.encNat)
+  (bound :
+    (forall (G : @Astra.Matrix),
+    @Astra.Complete G → @And (@LE.le @Nat @instLENat (@Astra.opt G) (value G))
+      (@LE.le @Nat @instLENat (@HMul.hMul @Nat @Nat @Nat (@instHMul @Nat @instMulNat) (value G) d)
+        (@HMul.hMul @Nat @Nat @Nat (@instHMul @Nat @instMulNat) (@Astra.opt G) a)))) :
+  forall {α : Type 0} (enc : @Function.Embedding α (@List @Bool)),
+  @Eq (@Set (@Set α)) (@Cslib.Complexity.P α enc) (@Cslib.Complexity.NP α enc) :=
+  _
+
+axiom propext {a b : Sort 0} : @Iff a b → @Eq Sort 0 a b
+
+axiom Classical.choice.{u} {α : Sort u} : @Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → @Eq (@Quot α r) (@Quot.mk α r a) (@Quot.mk α r b)

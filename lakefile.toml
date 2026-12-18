@@ -1,0 +1,29 @@
+name = "minmax_correlation_clustering_hardness"
+version = "0.1.0"
+defaultTargets = ["Astra", "Frontier"]
+
+# Applies to the two libraries of this package only, not to its dependencies.
+[leanOptions]
+warningAsError = true
+
+# CSLib Frontier pins cslib 563b555, which pins Mathlib v4.37.0 (b19a33d).
+# lean-toolchain must stay equal to CSLib Frontier's at this revision.
+[[require]]
+name = "cslib-frontier"
+git = "https://github.com/cslib-community/cslib-frontier"
+rev = "6fa12e2982992a98e498fef689b7612a2416ff01"
+
+# The reduction, the gap theorem and the Std-level hardness statements
+# (Astra.lean and Astra/*.lean). Imports only Lean's standard library.
+[[lean_lib]]
+name = "Astra"
+
+# The route through CSLib's multitape Turing machine model: modules Exact,
+# Time and Hardness in frontier/. They are not `module` files; Exact imports
+# Mathlib, whose package sets `requiresModuleSystem`, so `allowNonModules`
+# keeps Lake from warning about the plain imports.
+[[lean_lib]]
+name = "Frontier"
+srcDir = "frontier"
+roots = ["Exact", "Time", "Hardness"]
+allowNonModules = true

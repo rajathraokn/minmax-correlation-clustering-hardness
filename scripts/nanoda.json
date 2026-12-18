@@ -1,0 +1,23 @@
+{
+  "export_file_path": ".lake/nanoda-export.ndjson",
+  "use_stdin": false,
+  "num_threads": 4,
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "Astra.Frontier.gap_hard",
+    "Astra.Frontier.complete_minmax_npHard",
+    "Astra.Frontier.approx_implies_P_eq_NP"
+  ],
+  "pp_to_stdout": true,
+  "pp_options": {
+    "explicit": true,
+    "proofs": false,
+    "indent": 2,
+    "width": 100,
+    "declar_sep": "\n\n"
+  },
+  "print_success_message": true
+}
