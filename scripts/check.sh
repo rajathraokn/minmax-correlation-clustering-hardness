@@ -92,7 +92,7 @@ cfb4a8d1d6cd2f5ce81e7b7c589e8007f96d31b7c277a1e782fc0b1f66abadae  lake-manifest.
 # The files of scripts/ that the steps use; they are run from a copy.
 script_files=(SourceGuard.lean Examples.lean Audit.lean Verify.lean nanoda.json statements.expected)
 # The files the release may contain outside .lake/: in a git checkout, the tracked files.
-allowed_files='^(\.gitignore|LICENSE|README\.md|PROVENANCE\.json|lakefile\.toml|lake-manifest\.json|lean-toolchain|Astra\.lean|Astra/[A-Za-z0-9_]+\.lean|frontier/[A-Za-z0-9_]+\.lean|scripts/(check\.sh|SourceGuard\.lean|Examples\.lean|Audit\.lean|Verify\.lean|nanoda\.json|statements\.expected))$'
+allowed_files='^(\.gitignore|LICENSE|README\.md|PROVENANCE\.json|lakefile\.toml|lake-manifest\.json|lean-toolchain|Astra\.lean|Astra/[A-Za-z0-9_]+\.lean|frontier/[A-Za-z0-9_]+\.lean|scripts/(check\.sh|SourceGuard\.lean|Examples\.lean|Audit\.lean|Verify\.lean|nanoda\.json|statements\.expected)|general/([A-Za-z0-9_]+\.lean|README\.md|promise-verification\.txt|root-check\.sh))$'
 
 current_step="setup"
 step_start=$SECONDS

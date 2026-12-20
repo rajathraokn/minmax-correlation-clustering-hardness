@@ -1,4 +1,13 @@
-# Hardness of approximation below 3/2 for vertex-wise min-max correlation clustering on unweighted complete graphs, formalized in Lean
+# Min-max correlation clustering hardness in Lean
+
+| Graph class | NP-hard gap | Proof and verification |
+| --- | --- | --- |
+| General signed graphs, even simple unweighted 2-degenerate graphs with one negative star | 1 versus $\Omega(\sqrt{\log n / \log\log n})$ | [General-graph proof](general/README.md) · [Promise theorem](general/MinMaxPromise.lean) |
+| Unweighted complete signed graphs | 2 versus 3 | [Complete-graph proof](#theorem) · [Checking](#checking) |
+
+The two formalizations have separate checks. For the growing gap, follow the [general-graph instructions](general/README.md#reproduce-the-check). The rest of this page describes the complete-graph release, including its original verification record.
+
+## Hardness of approximation below 3/2 for vertex-wise min-max correlation clustering on unweighted complete graphs, formalized in Lean
 
 The repository contains a Lean 4 proof that vertex-wise min-max correlation clustering on unweighted complete signed graphs has an exact 2-versus-3 gap: it is NP-hard to distinguish graphs whose optimum is 2 from graphs whose optimum is 3. Two consequences are proved. First, deciding whether the optimum is at most 2 is NP-hard. Second, suppose a deterministic algorithm runs in polynomial time on every encoded Boolean matrix and outputs a number that, on every complete signed graph, is an upper estimate of the optimum within a rational factor below 3/2; then P = NP. Polynomial time, P, NP and NP-hardness are those of the Lean libraries CSLib and CSLib Frontier: they are defined with deterministic multitape Turing machines that halt within a polynomial number of steps, and NP-hardness is with respect to many-one (Karp) reductions. The approximation theorem is about an algorithm that outputs a number, not a clustering, and factor exactly 3/2 is not covered (see [Scope](#scope)). NP-hardness was already known for complete graphs, with a separate tolerance at each vertex and for the threshold 3, and for the threshold 2 when only deletions are allowed; as far as we know, NP-hardness of the threshold 2 for this objective, where insertions and deletions may be mixed, and the factor 3/2 are new (see [Context](#context)).
 
