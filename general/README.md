@@ -1,4 +1,6 @@
-# Vertex-wise min-max correlation clustering on general graphs
+# Nearly √(log n) hardness of approximation on general graphs
+
+We formalize the general-graph lower bound for vertex-wise min-max correlation clustering in Lean 4. The bound is within a factor of $\sqrt{\log\log n}$ of $\sqrt{\log n}$.
 
 The [promise theorem](MinMaxPromise.lean) proves NP-hardness of distinguishing optimum 1 from optimum greater than 1 and at least
 
